@@ -1,8 +1,8 @@
 import { submitLogin } from "@/actions/auth/submit-login.action";
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import { afterEach, describe, expect, test, vi } from "vitest";
 
-vi.mock("@/api/kanban-application.api", () => ({
+vi.mock("@/api/kanban-application/kanban-application.api", () => ({
   kanbanApplicationApi: {
     post: vi.fn(() => ({ data: "this is the response" })),
   },

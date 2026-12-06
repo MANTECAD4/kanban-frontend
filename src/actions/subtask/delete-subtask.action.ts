@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { DeleteSubtaskResponse } from "@/dtos/subtask.dto";
 
 export const deleteSubtaskAction = async (subtaskId: number) => {

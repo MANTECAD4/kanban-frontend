@@ -1,7 +1,7 @@
 import { getAttachmentsAction } from "@/actions/attachments/get-attachments.action";
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import { describe, expect, test, vi } from "vitest";
-vi.mock("@/api/kanban-application.api", () => ({
+vi.mock("@/api/kanban-application/kanban-application.api", () => ({
   kanbanApplicationApi: {
     get: vi.fn(() => ({
       data: { attachments: ["an-attachments-list"] },

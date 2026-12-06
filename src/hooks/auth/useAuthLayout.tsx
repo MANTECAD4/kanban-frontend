@@ -32,7 +32,7 @@ export const useAuthLayout = () => {
         // error: "Session closed. Please sign in.",
       });
     }
-  }, [authStatus]);
+  }, [authStatus, getSessionDataMutation]);
 
   return {};
 };

@@ -1,8 +1,8 @@
 import { deleteAttachmentAction } from "@/actions/attachments/delete-attachment.action";
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import { describe, expect, test, vi } from "vitest";
 
-vi.mock("@/api/kanban-application.api", () => ({
+vi.mock("@/api/kanban-application/kanban-application.api", () => ({
   kanbanApplicationApi: {
     delete: vi.fn(),
   },

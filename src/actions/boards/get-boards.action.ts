@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { GetBoardsResponse } from "@/interfaces/board.interface";
 
 export const getBoardsAction = async () => {

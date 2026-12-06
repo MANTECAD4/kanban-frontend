@@ -23,18 +23,11 @@ import {
   FileUploadList,
   FileUploadTrigger,
 } from "@/components/shared/ui/file-upload";
-import { Controller, useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import {
-  SubmitAttatchmentsSchema,
-  type SubmitAttachmentsState,
-} from "@/dtos/attatchment.dto";
+import { Controller } from "react-hook-form";
 
 import { Field, FieldDescription } from "@/components/shared/ui/field";
 import { cn } from "@/lib/utils";
-import { useMutation } from "@tanstack/react-query";
-import { uploadAttachmentsAction } from "@/actions/attachments/upload-attachments.action";
-import { toast } from "sonner";
+import { useAddAttachments } from "@/hooks/attachments/useAddAttachments";
 
 interface Props {
   children: ReactNode;
@@ -42,35 +35,8 @@ interface Props {
 }
 
 export const AddAttatchmentsDialog: FC<Props> = ({ children, task }) => {
-  const {
-    control,
-    formState: { errors },
-    reset,
-    handleSubmit,
-    setError,
-  } = useForm<SubmitAttachmentsState>({
-    resolver: zodResolver(SubmitAttatchmentsSchema),
-    defaultValues: { attachments: [] },
-  });
-
-  const uploadAttachmentsMutation = useMutation({
-    mutationFn: uploadAttachmentsAction,
-
-    onSuccess: () => {
-      toast.success(`Files uploaded successfully`);
-      reset();
-    },
-
-    onError: (error) => {
-      console.log({ error });
-      toast.error(`File upload failed`);
-    },
-  });
-
-  const handleSubmitForm = handleSubmit((data) => {
-    uploadAttachmentsMutation.mutate({ taskId: task.id, submitData: data });
-  });
-
+  const { control, onSubmitForm, handleSubmit, setError, errors, reset } =
+    useAddAttachments(task);
   return (
     <Dialog onOpenChange={() => reset()}>
       <DialogTrigger asChild>{children}</DialogTrigger>
@@ -79,7 +45,7 @@ export const AddAttatchmentsDialog: FC<Props> = ({ children, task }) => {
         showCloseButton={true}
         className="w-full sm:max-w-md"
       >
-        <form onSubmit={handleSubmitForm} className="">
+        <form onSubmit={handleSubmit(onSubmitForm)} className="">
           <DialogHeader className="my-3">
             <DialogTitle className="">Update files</DialogTitle>
             <DialogDescription className="">

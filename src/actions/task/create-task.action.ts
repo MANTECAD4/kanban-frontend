@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { CreateTaskResponse, SubmitTaskState } from "@/dtos/task.dto";
 
 type CreateTaskSubmitData = SubmitTaskState & { categoryId: number };

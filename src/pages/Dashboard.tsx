@@ -3,7 +3,6 @@ import { TasksCharts } from "@/components/dashboard/task-charts/TasksCharts";
 import { UpcomingDates } from "@/components/dashboard/UpcomingDates";
 import { Avatar, AvatarFallback } from "@/components/shared/ui/avatar";
 import { Button } from "@/components/shared/ui/button";
-import { cn } from "@/lib/utils";
 import { useAuthStore } from "@/providers/store/auth.store";
 import { getNameAbreviation } from "@/utils/get-name-abrev";
 import { ClockArrowDown, Kanban, Plus } from "lucide-react";

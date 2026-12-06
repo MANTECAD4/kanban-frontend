@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { GetTaskBySlugResponse } from "@/dtos/task.dto";
 
 export const getTaskBySlugAction = async (

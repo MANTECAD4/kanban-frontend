@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { SubmitProjectState } from "@/dtos/project.dto";
 import type { CreateProjectResponse } from "@/interfaces/project.interface";
 

@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { LoginState } from "@/interfaces/auth.interface";
 import type { SessionResponse } from "@/interfaces/session-response.interface";
 

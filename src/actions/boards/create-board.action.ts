@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { SubmitBoardState } from "@/dtos/board.dtos";
 import type { CreateBoardResponse } from "@/interfaces/board.interface";
 

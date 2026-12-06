@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { DeleteAttachmentResponse } from "@/dtos/attatchment.dto";
 
 export const deleteAttachmentAction = async (attachmentId: number) => {

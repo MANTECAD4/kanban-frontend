@@ -1,4 +1,4 @@
-import { kanbanApplicationApi } from "@/api/kanban-application.api";
+import { kanbanApplicationApi } from "@/api/kanban-application/kanban-application.api";
 import type { GetProjectBySlugResponse } from "@/interfaces/project.interface";
 
 export const getProjectBySlugAction = async (slug: string) => {
